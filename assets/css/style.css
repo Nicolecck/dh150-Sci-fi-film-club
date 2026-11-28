@@ -151,3 +151,192 @@ h3 { font-size: 1.2rem; font-weight: 650; }
 img { max-width: 100%; }
 
 @media print { .site-header nav, .skip, .actions { display: none; } body { background: #fff; color: #000; } }
+
+/* HOMEPAGE: FEATURED FILM BANNER */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  min-height: 660px;
+  background: #101315;
+  color: #f1f1eb;
+}
+
+/* The film screenshot fills the banner. */
+
+.home-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* A dark overlay keeps the text readable. */
+
+.home-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 13, 15, 0.95) 0%,
+      rgba(7, 13, 15, 0.75) 35%,
+      rgba(7, 13, 15, 0.12) 100%
+    );
+}
+
+/* Position the writing inside the banner. */
+
+.home-hero-content {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 70px 0 60px;
+}
+
+.home-eyebrow {
+  margin: 0 0 22px;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.home-hero .home-eyebrow {
+  color: #cde6b0;
+}
+
+/* The large three-line headline. */
+
+.home-hero h1 {
+  margin: 0 0 28px;
+  max-width: 700px;
+
+  color: #f1f1eb;
+  font-family: Georgia, serif;
+  font-size: clamp(64px, 7.5vw, 108px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home-hero h1 em {
+  color: #cde6b0;
+  font-weight: 400;
+}
+
+/* Your full project title stays visible. */
+
+.home-project-title {
+  max-width: 440px;
+  margin: 0 0 28px;
+
+  color: #d5dcd8;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Link to the featured exhibit. */
+
+.home-featured-link {
+  display: inline-block;
+  padding: 14px 24px;
+
+  background: #cde6b0;
+  color: #182218;
+  border: 1px solid #cde6b0;
+  border-radius: 2px;
+
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-featured-link:hover {
+  background: #e0f5c9;
+  color: #101315;
+}
+
+.home-featured-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+.home-image-credit {
+  margin-top: 30px;
+
+  color: #c4cfca;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+/* Your original introduction appears below the banner. */
+
+.home-introduction {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+
+  padding: 70px 0;
+}
+
+.home-introduction h2,
+.home-collection h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.home-introduction .prose {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-collection {
+  padding-bottom: 70px;
+}
+
+/* Adjust the layout for smaller screens. */
+
+@media (max-width: 700px) {
+  .home-hero {
+    min-height: 600px;
+  }
+
+  .home-hero-content {
+    width: calc(100% - 40px);
+    padding-top: 50px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(52px, 13vw, 74px);
+  }
+
+  .home-project-title {
+    font-size: 16px;
+  }
+
+  .home-hero-image {
+    object-position: 65% center;
+  }
+
+  .home-introduction {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 45px 0;
+  }
+}
