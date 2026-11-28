@@ -3,15 +3,15 @@
 # ------------------------------------------------------------
 
 title: "Title of Our Archive"          # CHANGE ME: the name of your archive
-team: "Our Team Name"                  # CHANGE ME: your team name
-description: "One sentence about what this archive collects and why."
+team: "Sci-Fi Film Club"                  # CHANGE ME: your team name
+description: "A digital archive exploring human–AI relationships in science fiction films from 1968 to 2023."
 course: "DH 150, UCLA"
-accent_color: "#0b5d7a"                # optional: any hex color for links and buttons
+accent_color: "#607466"                # optional: any hex color for links and buttons
 
 # IMPORTANT. CHANGE ME: put a slash, then your repository name exactly.
 # Example: if your repository is called dh150-red-team, write "/dh150-red-team"
-baseurl: "/YOUR-REPOSITORY-NAME"
-url: ""
+baseurl: "/dh150-Sci-fi-film-club"
+url: "https://nicolecck.github.io"
 
 # ------------------------------------------------------------
 # Everything below can be left alone.
