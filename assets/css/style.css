@@ -340,3 +340,38 @@ img { max-width: 100%; }
     padding: 45px 0;
   }
 }
+
+/* Refine the homepage introduction */
+
+.home-introduction {
+  align-items: start;
+  border-bottom: 1px solid #354041;
+}
+
+.home-introduction .home-eyebrow {
+  color: #cde6b0;
+}
+
+.home-introduction h2 {
+  margin-top: 0;
+  max-width: 15ch;
+  font-weight: 400;
+}
+
+.home-introduction .prose {
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-introduction .prose p {
+  margin-bottom: 1.5em;
+}
+
+.home-introduction .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.home-collection {
+  padding-top: 45px;
+}
