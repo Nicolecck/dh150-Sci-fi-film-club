@@ -1,25 +1,71 @@
 ---
 layout: default
 ---
-<section class="hero">
-<h1>{{ site.title }}</h1>
-<p class="lede">{{ page.subtitle | default: site.description }}</p>
-<div class="prose">
-{{ content }}
-</div>
-<p class="actions">
-<a class="button" href="{{ '/artifacts/' | relative_url }}">Browse the archive</a>
-<a class="button secondary" href="{{ '/paper/' | relative_url }}">Read the argument</a>
-</p>
+
+<section class="home-hero">
+
+  <img
+    class="home-hero-image"
+    src="{{ '/assets/images/ex-machina-home.png' | relative_url }}"
+    alt=""
+  >
+
+  <div class="home-hero-shade"></div>
+
+  <div class="home-hero-content">
+
+    <p class="home-eyebrow">
+      A DIGITAL FILM ARCHIVE · 1968–2023
+    </p>
+
+    <h1>
+      Human.<br>
+      Artificial.<br>
+      <em>Connected?</em>
+    </h1>
+
+    <p class="home-project-title">
+      {{ site.title }}
+    </p>
+
+    <a
+      class="home-featured-link"
+      href="{{ '/artifacts/ex-machina/' | relative_url }}"
+    >
+      Explore Ex Machina
+    </a>
+
+    <p class="home-image-credit">
+      FEATURED EXHIBIT · EX MACHINA (2014)
+    </p>
+
+  </div>
+
 </section>
-{%- assign items = site.artifacts | sort: "order" -%}
-{%- if items.size > 0 -%}
-<section class="featured" aria-labelledby="featured-heading">
-<h2 id="featured-heading">From the archive</h2>
-<div class="grid">
-{%- for a in items limit: 4 -%}
-{%- include artifact-card.html item=a -%}
-{%- endfor -%}
-</div>
+
+<section class="home-introduction">
+
+  <div>
+    <p class="home-eyebrow">ABOUT THE COLLECTION</p>
+    <h2>Human–AI relationships in film</h2>
+  </div>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
 </section>
-{%- endif -%}
+
+<section class="home-collection">
+
+  <h2>Explore the archive</h2>
+
+  <div class="grid">
+    {% assign items = site.artifacts | sort: "order" %}
+
+    {% for a in items %}
+      {% include artifact-card.html item=a %}
+    {% endfor %}
+  </div>
+
+</section>
