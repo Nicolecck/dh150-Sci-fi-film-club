@@ -8,7 +8,7 @@ rights: Short film screenshot and dialogue excerpt used for educational
   commentary and analysis. All rights remain with the original copyright
   holders. The video is linked from YouTube.
 source_url: https://www.youtube.com/watch?v=jHiZNeADqKs
-image: /assets/images/Screenshot 2026-11-28 at 10.30.01 PM.png
+image: /assets/images/Screenshot 2026-11-29 at 3.00.42 PM.png
 image_alt: The Terminator is speaking to a police officer while attempting to
   locate Sarah Connor.
 tags:
