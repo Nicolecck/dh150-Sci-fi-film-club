@@ -4,7 +4,7 @@ task_type: Classification / tagging
 artifact: Screenshot from Caleb and Ava’s first meeting in Ex Machina (2014),
   showing them facing each other across a glass partition.
 tool: Google Gemini 3.5 Flash-Lite
-prompt_settings: We supplied the screenshot of Caleb and Ava with the prompt
+prompt_settings: We attached the screenshot of Caleb and Ava with the prompt
   “Provide exactly 10 single-word archival tags for this input.”
 manual_approach: One student and a friend each described the same screenshot
   using ten single-word tags. We kept both lists and compared the words each
