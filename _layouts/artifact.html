@@ -15,12 +15,16 @@ layout: default
   .artifact .artifact-media figure {
     margin: 0 !important;
   }
-  .artifact .artifact-media figure img {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    display: block !important;
-  }
+  
+ .artifact .artifact-media figure img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 45% center;
+  display: block !important;
+}
   .artifact .facts {
     max-width: none;
     margin: 0;
