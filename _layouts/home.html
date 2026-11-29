@@ -1,71 +1,131 @@
 ---
 layout: default
 ---
-
-<section class="home-hero">
-
-  <img
-    class="home-hero-image"
-    src="{{ '/assets/images/ex_machina_image.png' | relative_url }}"
-    alt=""
-  >
-
-  <div class="home-hero-shade"></div>
-
-  <div class="home-hero-content">
-
-    <p class="home-eyebrow">
-      A DIGITAL FILM ARCHIVE · 1968–2023
-    </p>
-
-    <h1>
-      Human.<br>
-      Artificial.<br>
-      <em>Connected?</em>
-    </h1>
-
-    <p class="home-project-title">
-      {{ site.title }}
-    </p>
-
-    <a
-      class="home-featured-link"
-      href="{{ '/artifacts/2026-11-28-ai-consciousness-and-human-connection-in-ex-machina-2014/' | relative_url }}""
+<section class="cinema-opening">
+  
+<div class="cinema-strip single-banner">
+  <img 
+    src="{{ '/assets/images/human-and-ai.jpg' | relative_url }}" 
+    alt="Illustration of a human and a transparent humanoid robot facing each other against a glowing city background."
     >
-      Explore Ex Machina
-    </a>
-
-    <p class="home-image-credit">
-      FEATURED EXHIBIT · EX MACHINA (2014)
-    </p>
-
-  </div>
-
+</div>
+  
+<div class="cinema-title">
+  <p class="eyebrow">
+    A DIGITAL FILM ARCHIVE / 1968–2023
+  </p>
+  
+  <h1>
+    Human. AI.<br>
+    <em>Connected?</em>
+  </h1>
+</div>
+  
+<div class="cinema-intro">
+  <p>
+    Five science fiction films. Five different encounters between humans and artificial intelligence.
+  </p>
+  
+  <a class="button cinema-button" href="{{ '/artifacts/' | relative_url }}">
+    Explore the collection <span aria-hidden="true">↗</span>
+  </a>
+</div>
+  
 </section>
 
-<section class="home-introduction">
+{% assign film_names = "2001: A Space Odyssey|The Terminator|Her|Ex Machina|The Creator" | split: "|" %}
 
+<nav class="timeline" aria-label="Film chronology">
+  
+  {% assign items = site.artifacts | sort: 'order' %}
+  
+  {% for a in items %}
+    <a href="{{ a.url | relative_url }}">
+      <span>{{ a.date_created }}</span>
+      
+      {% assign film_index = a.order | minus: 1 %}
+      {{ film_names[film_index] | default: a.title }}
+    </a>
+  {% endfor %}
+
+</nav>
+
+<section class="introduction">
+  
   <div>
-    <p class="home-eyebrow">ABOUT THE COLLECTION</p>
-    <h2>Human–AI relationships in film</h2>
+    <p class="eyebrow">ABOUT THE COLLECTION</p>
+    
+    <h2>
+      Five films.<br>
+      Different relationships.
+    </h2>
+    
+    <p class="margin-note">
+      Communication · Conflict<br>
+      Companionship · Consciousness<br>
+      Protection
+    </p>
   </div>
-
+  
   <div class="prose">
     {{ content }}
   </div>
 
 </section>
 
-<section class="home-collection">
-
-  <h2>Explore the archive</h2>
-
-  <div class="grid">
-    {% assign items = site.artifacts | sort: "order" %}
-
+<section class="collection-section">
+  
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">IN CHRONOLOGICAL ORDER</p>
+      <h2>The films</h2>
+    </div>
+  </div>
+  
+  <div class="film-grid">
+    {% assign items = site.artifacts | sort: 'order' %}
+    
     {% for a in items %}
-      {% include artifact-card.html item=a %}
+      {% assign film_index = a.order | minus: 1 %}
+    
+      <a class="film-card" href="{{ a.url | relative_url }}">
+        
+        <div class="card-image">
+          <img 
+            src="{% include media-url.html path=a.image %}" 
+            alt="{{ a.image_alt | default: a.title | escape }}" 
+            loading="lazy"
+          >
+        </div>
+        <div class="card-copy">
+          <p class="eyebrow">{{ a.date_created }}</p>
+          
+          <h3>{{ film_names[film_index] | default: a.title }}</h3>
+          
+          <p>{{ a.creator }}</p>
+          
+          <span class="text-link">Explore exhibit</span>
+        </div>
+        
+      </a>
+    
     {% endfor %}
+  
   </div>
 
+</section>
+
+<section class="analysis-note">
+  
+  <div>
+    <h2>How we use AI</h2>
+    
+    <p>
+      We compare automated labels with human interpretation, considering what the tools notice and what they miss.
+    </p>
+  </div>
+  
+  <a class="text-link" href="{{ '/analyses/' | relative_url }}">
+    Explore our analysis →
+  </a>
 </section>
