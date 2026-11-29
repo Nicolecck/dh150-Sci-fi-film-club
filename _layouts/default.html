@@ -7,8 +7,34 @@
 <meta name="description" content="{{ page.description | default: site.description }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <style>:root { --accent: {{ site.accent_color | default: '#0b5d7a' }}; }</style>
-{% if page.layout == 'home' %}
+{% if page.layout == 'home' or page.url contains '/analyses/' %}
 <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+{% endif %}
+{% if page.url contains '/analyses/' %}
+<style>
+  main > .prose { max-width: none; }
+  main h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .analysis header { max-width: 54rem; }
+  .analysis .lede, main > .prose .lede { max-width: 60ch; font-size: 1.1rem; }
+  .compare { gap: 1.5rem; margin-block: 2rem; }
+  .compare .side, .compare .side + .side {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--panel);
+    border: 0;
+    border-top: 2px solid var(--accent-text);
+  }
+  .compare h2 { font-size: 2rem; }
+  .compare .result { font-weight: 400; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .facts.wide { max-width: 58rem; }
+  .facts.wide dt { color: var(--accent-text); font-weight: 600; }
+  .analysis .prose { max-width: 70ch; padding-block: 1rem; }
+  .rows { max-width: none; }
+  .rows li { align-items: baseline; padding-block: 1.25rem; }
+  .rows li a { font-family: Georgia, serif; font-size: 1.55rem; }
+  @media (min-width: 46rem) {
+    .facts.wide > div { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-block: 1rem; }
+  }
+</style>
 {% endif %}
 </head>
 <body>

@@ -1,35 +1,129 @@
 ---
 layout: default
 ---
+<style>
+.metric-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.metric-table th, .metric-table td { padding: .7rem; text-align: left; border-bottom: 1px solid var(--line); }
+.metric-table thead { background: var(--panel); color: var(--accent-text); }
+.metric-table tbody th { font-weight: normal; }
+.metric-table td:last-child { font-weight: bold; color: var(--accent-text); }
+@media (max-width: 600px) { .metric-table { font-size: .85rem; } .metric-table th, .metric-table td { padding: .4rem; } }
+.analysis .compare .side, .analysis .compare .side + .side {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.analysis .compare h2 { font: 700 1.5rem/1.2 var(--sans); }
+.analysis .compare .side p { font-family: var(--serif); }
+@media (min-width: 46rem) {
+  .analysis .compare .side + .side {
+    border-left: 1px solid var(--line);
+    padding-left: 2rem;
+  }
+}
+.tag-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.5rem 0;
+}
+.tag-cards section {
+  background: var(--panel);
+  border-top: 2px solid #b5d4f1;
+  padding: 1.15rem;
+}
+.tag-cards h3 {
+  color: var(--ink);
+  font: 500 1.65rem/1.2 Georgia, serif;
+  margin: 0 0 1.1rem;
+}
+.tag-cards p {
+  color: var(--ink);
+  font: 400 1rem/1.85 Arial, sans-serif;
+  margin: 0;
+}
+@media (max-width: 650px) { .tag-cards { grid-template-columns: 1fr; } }
+.analysis > header, .analysis > header .lede, .analysis > .prose { max-width: none; }
+.analysis .compare h2 { color: var(--accent-text); }
+.analysis-still { display: block; width: 100%; height: auto; }
+</style>
 <article class="analysis">
 <p class="back"><a href="{{ '/analyses/' | relative_url }}">Back to all analyses</a></p>
 <header>
 <h1>{{ page.title }}</h1>
 <p class="lede">{{ page.task_type }}{% if page.artifact != blank %}, applied to {{ page.artifact }}{% endif %}</p>
+{% if page.artifact contains 'Ex Machina' %}
+  {% for exhibit in site.artifacts %}
+    {% if exhibit.title contains 'Ex Machina' and exhibit.image %}
+      <img class="analysis-still" src="{% include media-url.html path=exhibit.image %}" alt="{{ exhibit.image_alt | escape }}">
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 </header>
 
+{% assign show_tags = false %}
+{% if page.manual_result contains 'Student tags: ' and page.manual_result contains 'Friend’s tags: ' and page.ai_result contains 'Gemini’s tags: ' %}
+  {% assign show_tags = true %}
+{% endif %}
 <section class="compare" aria-label="Manual and AI results">
 <div class="side">
 <h2>Manual</h2>
 {% if page.manual_approach != blank %}{{ page.manual_approach | markdownify }}{% endif %}
-{% if page.manual_result != blank %}<p class="result">{{ page.manual_result }}</p>{% endif %}
+{% if page.manual_result != blank and show_tags == false %}<p class="result">{{ page.manual_result }}</p>{% endif %}
 </div>
 <div class="side">
 <h2>AI</h2>
 {% if page.tool != blank %}<p>Tool: {{ page.tool }}</p>{% endif %}
 {% if page.prompt_settings != blank %}{{ page.prompt_settings | markdownify }}{% endif %}
-{% if page.ai_result != blank %}<p class="result">{{ page.ai_result }}</p>{% endif %}
+{% if page.ai_result != blank and show_tags == false %}<p class="result">{{ page.ai_result }}</p>{% endif %}
 </div>
 </section>
 
+{% if show_tags %}
+  <div class="tag-cards" aria-label="Tag comparison">
+    {% assign labels = 'Student|Friend|Gemini' | split: '|' %}
+    {% for label in labels %}
+      {% case label %}
+        {% when 'Student' %}{% assign tags = page.manual_result | split: 'Student tags: ' | last %}
+        {% when 'Gemini' %}{% assign tags = page.ai_result | split: 'Gemini’s tags: ' | last %}
+        {% when 'Friend' %}{% assign tags = page.manual_result | split: 'Friend’s tags: ' | last %}
+      {% endcase %}
+      <section>
+        <h3>{{ label }}</h3>
+        <p>{{ tags | split: '.' | first | replace: ', ', ' · ' | escape }}</p>
+      </section>
+    {% endfor %}
+  </div>
+{% endif %}
 <dl class="facts wide">
-{%- if page.metric != blank -%}<div><dt>Quantitative measure</dt><dd>{{ page.metric }}</dd></div>{%- endif -%}
+{%- if page.metric != blank -%}<div><dt>Quantitative measure</dt><dd>
+{% if page.metric contains 'Gemini and the student shared' and page.metric contains ' distinct words (' %}
+  <table class="metric-table" aria-label="Quantitative measure">
+    <thead><tr><th scope="col">Comparison</th><th scope="col">Shared / all distinct tags</th><th scope="col">Jaccard similarity</th></tr></thead>
+    <tbody>
+    {% assign rows = page.metric | split: '. ' %}
+    {% for row in rows %}
+      {% if row contains ' shared ' and row contains ' (' %}
+        {% assign parts = row | split: ' shared ' %}
+        {% assign counts = parts[1] | split: ' (' %}
+        {% assign fraction = counts[0] | split: ' distinct' | first | replace: ' of ', ' / ' %}
+        <tr><th scope="row">{{ parts[0] | escape }}</th><td>{{ fraction | escape }}</td><td>{{ counts[1] | split: ')' | first | escape }}</td></tr>
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  {{ page.metric | escape }}
+{% endif %}
+</dd></div>{%- endif -%}
 {%- if page.norm != blank -%}<div><dt>Norm for comparison</dt><dd>{{ page.norm | markdownify }}</dd></div>{%- endif -%}
 {%- if page.guardrails != blank -%}<div><dt>Guardrails</dt><dd>{{ page.guardrails | markdownify }}</dd></div>{%- endif -%}
 {%- if page.verdict != blank -%}<div><dt>Ready for use in archives?</dt><dd><strong class="verdict {{ page.verdict | slugify }}">{{ page.verdict }}</strong></dd></div>{%- endif -%}
 </dl>
 
 <div class="prose">
+<h2>Interpreting the results</h2>
 {{ content }}
 </div>
 </article>
