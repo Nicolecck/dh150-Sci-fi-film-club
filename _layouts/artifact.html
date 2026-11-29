@@ -4,27 +4,32 @@ layout: default
 <style>
   .artifact .artifact-grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
     gap: 2rem !important;
-    align-items: start !important;
+    align-items: stretch !important;
   }
   .artifact .artifact-media {
-    max-width: none;
+    position: relative;
+    min-height: 320px;
     margin: 0;
+    max-width: none;
   }
   .artifact .artifact-media figure {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     margin: 0 !important;
   }
-  
- .artifact .artifact-media figure img {
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 45% center;
-  display: block !important;
-}
+  .artifact .artifact-media figure img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover;
+    object-position: 55% center;
+    display: block !important;
+  }
   .artifact .facts {
     max-width: none;
     margin: 0;
@@ -32,6 +37,16 @@ layout: default
   @media (max-width: 800px) {
     .artifact .artifact-grid {
       grid-template-columns: 1fr !important;
+    }
+    .artifact .artifact-media {
+      min-height: 0;
+    }
+    .artifact .artifact-media figure {
+      position: static;
+    }
+    .artifact .artifact-media figure img {
+      height: auto !important;
+      object-fit: initial;
     }
   }
 </style>
