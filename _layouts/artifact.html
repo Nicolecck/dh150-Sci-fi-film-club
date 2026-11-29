@@ -34,10 +34,43 @@ layout: default
     }
   }
 </style>
+{% if page.url contains 'ai-consciousness-and-human-connection-in-ex-machina' %}
+  {% assign cinema_exhibit = true %}
+  <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+  <style>
+    .artifact .artifact-media figure img {
+      aspect-ratio: auto;
+    }
+
+    .artifact header h1 {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      max-width: 26ch;
+    }
+
+    .artifact .facts {
+      background: var(--panel);
+      padding: .4rem 1.25rem;
+    }
+
+    .artifact .facts dt {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .artifact .plaque {
+      max-width: 76ch;
+    }
+
+    .artifact .plaque h3 {
+      font-size: 1.6rem;
+      color: var(--accent-text);
+    }
+  </style>
+{% endif %}
 <article class="artifact">
-<p class="back"><a href="{{ '/artifacts/' | relative_url }}">Back to all artifacts</a></p>
+<p class="back"><a href="{{ '/artifacts/' | relative_url }}">Back to The Collection</a></p>
 <header>
-{% if page.order %}<p class="catno">No. {{ page.order }}</p>{% endif %}
+{% if page.order %}<p class="{% if cinema_exhibit %}eyebrow{% else %}catno{% endif %}">No. {{ page.order }}</p>{% endif %}
 <h1>{{ page.title }}</h1>
 </header>
 <div class="artifact-grid">
@@ -53,11 +86,22 @@ layout: default
 {%- if page.date_created != blank -%}<div><dt>Date</dt><dd>{{ page.date_created }}</dd></div>{%- endif -%}
 {%- if page.medium != blank -%}<div><dt>Medium</dt><dd>{{ page.medium }}</dd></div>{%- endif -%}
 {%- if page.rights != blank -%}<div><dt>Rights</dt><dd>{{ page.rights }}</dd></div>{%- endif -%}
-{%- if page.source_url != blank -%}<div><dt>Source</dt><dd><a href="{{ page.source_url }}">{{ page.source_url }}</a></dd></div>{%- endif -%}
+{%- if page.source_url != blank -%}<div><dt>Source</dt><dd><a href="{{ page.source_url }}">{% if cinema_exhibit %}Watch the source clip{% else %}{{ page.source_url }}{% endif %}</a></dd></div>{%- endif -%}
 {%- if page.tags.size > 0 -%}<div><dt>Tags</dt><dd>{{ page.tags | join: ", " }}</dd></div>{%- endif -%}
 </dl>
 </div>
 <div class="plaque prose">
 {{ content }}
 </div>
+  {% if cinema_exhibit %}
+  {% for analysis in site.analyses %}
+    {% if analysis.artifact contains 'Ex Machina' %}
+      <p>
+        <a class="text-link" href="{{ analysis.url | relative_url }}">
+          Read the analysis: {{ analysis.title | escape }}
+        </a>
+      </p>
+    {% endif %}
+  {% endfor %}
+{% endif %}
 </article>
