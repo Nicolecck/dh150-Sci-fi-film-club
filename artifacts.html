@@ -1,16 +1,42 @@
 ---
-title: Artifacts
+title: The Collection
 permalink: /artifacts/
-layout: page
-subtitle: The objects in this archive, in catalog order.
+layout: default
 ---
-{%- assign items = site.artifacts | sort: "order" -%}
-{%- if items.size == 0 -%}
-<p>No artifacts yet. Add one in Pages CMS under Artifacts.</p>
-{%- else -%}
-<div class="grid">
-{%- for a in items -%}
-{%- include artifact-card.html item=a -%}
-{%- endfor -%}
-</div>
-{%- endif -%}
+<section class="collection-section">
+  <header class="section-heading">
+    <h1>{{ page.title }}</h1>
+  </header>
+{% assign film_names = "2001: A Space Odyssey|The Terminator|Her|Ex Machina|The Creator" | split: "|" %}
+  <div class="film-grid">
+    {% assign items = site.artifacts | sort: 'order' %}
+    
+    {% for a in items %}
+      {% assign film_index = a.order | minus: 1 %}
+    
+      <a class="film-card" href="{{ a.url | relative_url }}">
+        
+        <div class="card-image">
+          <img 
+            src="{% include media-url.html path=a.image %}" 
+            alt="{{ a.image_alt | default: a.title | escape }}" 
+            loading="lazy"
+          >
+        </div>
+        <div class="card-copy">
+          <p class="eyebrow">{{ a.date_created }}</p>
+          
+          <h3>{{ film_names[film_index] | default: a.title }}</h3>
+          
+          <p>{{ a.creator }}</p>
+          
+          <span class="text-link">Explore exhibit</span>
+        </div>
+        
+      </a>
+    
+    {% endfor %}
+  
+  </div>
+
+</section>
