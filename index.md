@@ -1,4 +1,5 @@
 ---
+layout: home
 subtitle: This digital archive explores how relationships between humans and
   artificial intelligence are portrayed in science fiction films from 1968 to
   2023, highlighting themes of communication, conflict, emotional connection,
