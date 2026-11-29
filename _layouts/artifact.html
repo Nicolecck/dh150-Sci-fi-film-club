@@ -9,10 +9,10 @@ layout: default
 </header>
 <div class="artifact-grid">
 <div class="artifact-media">
-{%- if page.embed_url != blank -%}
-<div class="embed"><iframe src="{{ page.embed_url }}" title="{{ page.title }}" allowfullscreen loading="lazy"></iframe></div>
-{%- elsif page.image != blank -%}
+{%- if page.image != blank -%}
 <figure><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}"></figure>
+{%- elsif page.embed_url != blank -%}
+<div class="embed"><iframe src="{{ page.embed_url }}" title="{{ page.title }}" allowfullscreen loading="lazy"></iframe></div>
 {%- endif -%}
 </div>
 <dl class="facts">
