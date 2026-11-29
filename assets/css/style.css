@@ -375,3 +375,17 @@ img { max-width: 100%; }
 .home-collection {
   padding-top: 45px;
 }
+
+.artifact-grid {
+  grid-template-columns: 1fr;
+}
+
+.artifact-media figure {
+  margin: 0;
+}
+
+.artifact-media figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
