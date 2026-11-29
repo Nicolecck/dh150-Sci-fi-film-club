@@ -8,7 +8,7 @@ rights: Short film screenshot and dialogue excerpt used for educational
   commentary and analysis. All rights remain with the original copyright
   holders. The video is linked from YouTube.
 source_url: https://www.youtube.com/watch?v=Kdc0A9CoMm8
-image: /assets/images/Screenshot 2026-11-28 at 10.40.19 PM.png
+image: /assets/images/Screenshot 2026-11-29 at 3.01.40 PM.png
 tags:
   - Artificial Intelligence
   - Alphie
