@@ -8,7 +8,9 @@ rights: Short film screenshot and dialogue excerpt used for educational
   commentary and analysis. All rights remain with the original copyright
   holders. The video is linked from YouTube.
 source_url: https://www.youtube.com/watch?v=r13I-TuDcWI
-image: /assets/images/Screenshot 2026-11-28 at 10.25.39 PM.png
+image: /assets/images/Screenshot 2026-11-28 at 10.25.39 PM-1.png
+image_alt: Astronaut Dave Bowman interacts with HAL 9000 through the
+  spacecraft's computer system, an early example of human-AI communication.
 tags:
   - Artificial Intelligence
   - HAL 9000
