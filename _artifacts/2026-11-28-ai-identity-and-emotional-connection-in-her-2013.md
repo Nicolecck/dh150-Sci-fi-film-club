@@ -8,7 +8,7 @@ rights: Short film screenshot and dialogue excerpt used for educational
   commentary and analysis. All rights remain with the original copyright
   holders. The video is linked from YouTube.
 source_url: https://www.youtube.com/watch?v=HtsQ1b3H24w
-image: /assets/images/Screenshot 2026-11-28 at 10.38.09 PM.png
+image: /assets/images/Screenshot 2026-11-28 at 10.43.25 PM.png
 tags:
   - Artificial Intelligence
   - AI companionship
