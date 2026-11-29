@@ -4,12 +4,13 @@ layout: default
 <style>
   .artifact .artifact-grid {
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
     gap: 2rem !important;
+    align-items: start !important;
   }
   .artifact .artifact-media {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
   }
   .artifact .artifact-media figure {
     margin: 0 !important;
@@ -21,8 +22,13 @@ layout: default
     display: block !important;
   }
   .artifact .facts {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
+  }
+  @media (max-width: 800px) {
+    .artifact .artifact-grid {
+      grid-template-columns: 1fr !important;
+    }
   }
 </style>
 <article class="artifact">
