@@ -82,12 +82,12 @@ layout: default
 
 {% if show_tags %}
   <div class="tag-cards" aria-label="Tag comparison">
-    {% assign labels = 'Student|Friend|Gemini' | split: '|' %}
+    {% assign labels = 'Our tags|Friend’s tags|Gemini’s tags' | split: '|' %}
     {% for label in labels %}
       {% case label %}
-        {% when 'Student' %}{% assign tags = page.manual_result | split: 'Student tags: ' | last %}
-        {% when 'Gemini' %}{% assign tags = page.ai_result | split: 'Gemini’s tags: ' | last %}
-        {% when 'Friend' %}{% assign tags = page.manual_result | split: 'Friend’s tags: ' | last %}
+        {% when 'Our tags' %}{% assign tags = page.manual_result | split: 'Student tags: ' | last %}
+        {% when 'Friend’s tags' %}{% assign tags = page.manual_result | split: 'Friend’s tags: ' | last %}
+        {% when 'Gemini’s tags' %}{% assign tags = page.ai_result | split: 'Gemini’s tags: ' | last %}
       {% endcase %}
       <section>
         <h3>{{ label }}</h3>
