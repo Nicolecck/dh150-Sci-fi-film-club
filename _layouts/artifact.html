@@ -4,26 +4,21 @@ layout: default
 <style>
   .artifact .artifact-grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) !important;
     gap: 2rem !important;
-    align-items: stretch !important;
+    align-items: start !important;
   }
   .artifact .artifact-media {
     max-width: none;
     margin: 0;
-    height: 100%;
   }
   .artifact .artifact-media figure {
     margin: 0 !important;
-    height: 100%;
   }
   .artifact .artifact-media figure img {
     width: 100% !important;
     max-width: 100% !important;
-    height: 100% !important;
-    min-height: 400px;
-    object-fit: cover;
-    object-position: 60% center;
+    height: auto !important;
     display: block !important;
   }
   .artifact .facts {
@@ -33,10 +28,6 @@ layout: default
   @media (max-width: 800px) {
     .artifact .artifact-grid {
       grid-template-columns: 1fr !important;
-    }
-    .artifact .artifact-media figure img {
-      height: auto !important;
-      min-height: 0;
     }
   }
 </style>
