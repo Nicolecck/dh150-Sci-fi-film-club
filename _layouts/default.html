@@ -7,6 +7,9 @@
 <meta name="description" content="{{ page.description | default: site.description }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 <style>:root { --accent: {{ site.accent_color | default: '#0b5d7a' }}; }</style>
+{% if page.layout == 'home' %}
+<link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
