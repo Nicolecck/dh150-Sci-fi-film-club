@@ -69,12 +69,21 @@ layout: default
 <div class="plaque prose">
 {{ content }}
 </div>
-{% if page.title contains 'Ex Machina' %}
-  {% for analysis in site.analyses %}
-    {% if analysis.artifact contains 'Ex Machina' %}
-      <p><a href="{{ analysis.url | relative_url }}" style="display: inline-block; background: #b5d4f1; color: #10151c; padding: .75rem 1.25rem; border-radius: 4px; font-weight: 700; text-decoration: none;">Read the AI analysis</a></p>
-    {% endif %}
-  {% endfor %}
+{% assign film_names = "2001: A Space Odyssey|The Terminator|Her|Ex Machina|The Creator" | split: "|" %}
+{% assign film_index = page.order | minus: 1 %}
+{% assign film_name = film_names[film_index] %}
+
+{% for analysis in site.analyses %}
+  {% if analysis.artifact contains film_name %}
+    <p>
+      <a href="{{ analysis.url | relative_url }}"
+         style="display: inline-block; background: #b5d4f1; color: #10151c; padding: .75rem 1.25rem; border-radius: 4px; font-weight: 700; text-decoration: none;">
+        Read the AI analysis
+      </a>
+    </p>
+    {% break %}
+  {% endif %}
+{% endfor %}
 {% endif %}
   <style>
   .film-nav {
