@@ -76,4 +76,53 @@ layout: default
     {% endif %}
   {% endfor %}
 {% endif %}
+  <style>
+  .film-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .film-nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .film-nav a:hover,
+  .film-nav a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .film-nav small {
+    display: block;
+    margin-top: .35rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 40rem) {
+    .film-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<nav class="film-nav" aria-label="Other film exhibits">
+  {% assign names = "2001: A Space Odyssey|The Terminator|Her|Ex Machina|The Creator" | split: "|" %}
+  {% assign exhibits = site.artifacts | sort: "order" %}
+
+  {% for exhibit in exhibits %}
+    {% unless exhibit.url == page.url %}
+      {% assign index = exhibit.order | minus: 1 %}
+      <a href="{{ exhibit.url | relative_url }}">
+        {{ names[index] | default: exhibit.title | escape }}
+        <small>{{ exhibit.date_created }}</small>
+      </a>
+    {% endunless %}
+  {% endfor %}
+</nav>
 </article>
