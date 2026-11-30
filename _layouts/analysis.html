@@ -91,7 +91,7 @@ layout: default
       {% endcase %}
       <section>
         <h3>{{ label }}</h3>
-        <p>{{ tags | split: '.' | first | replace: ', ', ' · ' | escape }}</p>
+        <p>[{% assign words = tags | split: '.' | first | split: ',' %}{% for word in words %}{{ word | strip | jsonify | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}]</p>
       </section>
     {% endfor %}
   </div>
