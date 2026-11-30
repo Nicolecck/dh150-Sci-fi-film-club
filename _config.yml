@@ -6,7 +6,7 @@ title: "Sci-Fi Film Club"          # CHANGE ME: the name of your archive
 team: "Sci-Fi Film Club"                  # CHANGE ME: your team name
 description: "A digital archive exploring human–AI relationships in science fiction films from 1968 to 2023."
 course: "DH 150, UCLA"
-accent_color: "#607466"                # optional: any hex color for links and buttons
+accent_color: "#B5D4F1"                # optional: any hex color for links and buttons
 
 # IMPORTANT. CHANGE ME: put a slash, then your repository name exactly.
 # Example: if your repository is called dh150-red-team, write "/dh150-red-team"
