@@ -103,12 +103,13 @@ layout: default
     <thead><tr><th scope="col">Comparison</th><th scope="col">Shared / all distinct tags</th><th scope="col">Jaccard similarity</th></tr></thead>
     <tbody>
     {% assign rows = page.metric | split: '. ' %}
+    {% assign labels = 'Our tags vs. Gemini’s|Our tags vs. our friend’s|Gemini’s tags vs. our friend’s' | split: '|' %}
     {% for row in rows %}
       {% if row contains ' shared ' and row contains ' (' %}
         {% assign parts = row | split: ' shared ' %}
         {% assign counts = parts[1] | split: ' (' %}
         {% assign fraction = counts[0] | split: ' distinct' | first | replace: ' of ', ' / ' %}
-        <tr><th scope="row">{{ parts[0] | escape }}</th><td>{{ fraction | escape }}</td><td>{{ counts[1] | split: ')' | first | escape }}</td></tr>
+        <tr><th scope="row">{% cycle labels[0], labels[1], labels[2] %}</th><td>{{ fraction | escape }}</td><td>{{ counts[1] | split: ')' | first | escape }}</td></tr>
       {% endif %}
     {% endfor %}
     </tbody>
