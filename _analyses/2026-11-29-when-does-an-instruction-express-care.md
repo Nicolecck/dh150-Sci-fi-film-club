@@ -1,6 +1,7 @@
 ---
 title: When does an instruction express care?
 task_type: Natural language processing
+artifact: The Creator
 tool: Google Gemini
 prompt_settings: >+
   Task used for this reading: For each of Joshua’s four supplied draft turns,
