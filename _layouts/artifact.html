@@ -72,7 +72,7 @@ layout: default
 {% if page.title contains 'Ex Machina' %}
   {% for analysis in site.analyses %}
     {% if analysis.artifact contains 'Ex Machina' %}
-      <p><a class="text-link" href="{{ analysis.url | relative_url }}">Read the analysis: {{ analysis.title | escape }}</a></p>
+      <p><a href="{{ analysis.url | relative_url }}" style="display: inline-block; background: #b5d4f1; color: #10151c; padding: .75rem 1.25rem; border-radius: 4px; font-weight: 700; text-decoration: none;">Read the AI analysis</a></p>
     {% endif %}
   {% endfor %}
 {% endif %}
