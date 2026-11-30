@@ -4,16 +4,52 @@ permalink: /analyses/
 layout: page
 subtitle: Manual and AI approaches compared, and whether each tool is ready for archives.
 ---
-{%- if site.analyses.size == 0 -%}
-<p>No analyses yet. Add one in Pages CMS under AI analyses.</p>
-{%- else -%}
-<ul class="rows">
-{%- for a in site.analyses -%}
-<li>
-<a href="{{ a.url | relative_url }}">{{ a.title }}</a>
-<span>{{ a.task_type }}</span>
-<span>{{ a.verdict }}</span>
-</li>
-{%- endfor -%}
-</ul>
-{%- endif -%}
+<style>
+  .analysis-list { display: grid; gap: 1rem; }
+  .analysis-list .entry {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background: #191f29;
+    color: #eff2f6;
+    border: 1px solid #354150;
+  }
+  .analysis-list .film {
+    margin: 0 0 .65rem;
+    font: 700 .9rem/1.4 var(--sans, sans-serif);
+    color: #b5d4f1;
+    letter-spacing: .04em;
+  }
+  .analysis-list h2 {
+    margin: 0;
+    font: 500 clamp(1.7rem, 4vw, 2.65rem)/1.15 Georgia, serif;
+    color: #eff2f6;
+  }
+  .analysis-list .question { margin: .75rem 0 1.35rem; color: #c4cdd8; }
+  .analysis-list .entry a { color: #b5d4f1; text-underline-offset: .2em; }
+</style>
+<div class="analysis-list">
+{% assign films = "2001: A Space Odyssey|The Terminator|Her|Ex Machina|The Creator" | split: "|" %}
+{% assign ordered_films = films | push: "__other__" %}
+{% for current_film in ordered_films %}
+{% for entry in site.analyses %}
+  {% assign film_label = entry.film %}
+  {% unless film_label %}
+    {% assign film_label = entry.artifact %}
+    {% for film in films %}
+      {% if entry.artifact contains film %}
+        {% assign film_label = film %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
+  {% if film_label != current_film %}
+    {% if current_film != "__other__" or films contains film_label %}{% continue %}{% endif %}
+  {% endif %}
+  <article class="entry">
+    <p class="film">{{ film_label | escape }}</p>
+    <h2>{{ entry.task_type | escape }}</h2>
+    <p class="question">{{ entry.title | escape }}</p>
+    <a href="{{ entry.url | relative_url }}" aria-label="Read the analysis for {{ film_label | escape }}: {{ entry.title | escape }}">Read the analysis</a>
+  </article>
+{% endfor %}
+{% endfor %}
+</div>
