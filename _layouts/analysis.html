@@ -63,7 +63,7 @@ layout: default
 </header>
 
 {% assign show_tags = false %}
-{% if page.manual_result contains 'Student tags: ' and page.manual_result contains 'Friend’s tags: ' and page.ai_result contains 'Gemini’s tags: ' %}
+{% if page.manual_result contains 'Student 1's tags: ' and page.manual_result contains 'Student 2’s tags: ' and page.ai_result contains 'Gemini’s tags: ' %}
   {% assign show_tags = true %}
 {% endif %}
 <section class="compare" aria-label="Manual and AI results">
@@ -82,11 +82,11 @@ layout: default
 
 {% if show_tags %}
   <div class="tag-cards" aria-label="Tag comparison">
-    {% assign labels = 'Our tags|Friend’s tags|Gemini’s tags' | split: '|' %}
+    {% assign labels = 'Student 1's tags|Student 2’s tags|Gemini’s tags' | split: '|' %}
     {% for label in labels %}
       {% case label %}
-        {% when 'Our tags' %}{% assign tags = page.manual_result | split: 'Student tags: ' | last %}
-        {% when 'Friend’s tags' %}{% assign tags = page.manual_result | split: 'Friend’s tags: ' | last %}
+        {% when 'Student 1's tags' %}{% assign tags = page.manual_result | split: 'Student 1's tags: ' | last %}
+        {% when 'Student 2's tags' %}{% assign tags = page.manual_result | split: 'Student 2’s tags: ' | last %}
         {% when 'Gemini’s tags' %}{% assign tags = page.ai_result | split: 'Gemini’s tags: ' | last %}
       {% endcase %}
       <section>
@@ -103,7 +103,7 @@ layout: default
     <thead><tr><th scope="col">Comparison</th><th scope="col">Shared / all distinct tags</th><th scope="col">Jaccard similarity</th></tr></thead>
     <tbody>
     {% assign rows = page.metric | split: '. ' %}
-    {% assign labels = 'Our tags vs. Gemini’s|Our tags vs. our friend’s|Gemini’s tags vs. our friend’s' | split: '|' %}
+    {% assign labels = 'Student 1 vs. Gemini|Student 1 vs. Student 2|Gemini vs. Student 2' | split: '|' %}
     {% for row in rows %}
       {% if row contains ' shared ' and row contains ' (' %}
         {% assign parts = row | split: ' shared ' %}
