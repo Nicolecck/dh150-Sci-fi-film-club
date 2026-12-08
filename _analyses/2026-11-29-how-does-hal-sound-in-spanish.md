@@ -2,7 +2,7 @@
 title: How Does Theodore’s Dialogue Translate into Chinese?
 task_type: Translation
 artifact: Her (2013)
-tool: Google Gemini
+tool: MyMemoryTranslator and Sentence-BERT (all-MiniLM-L6-v2)
 prompt_settings: >-
   The selected dialogue was translated from English to Simplified Chinese and
   back to English over five generations using MyMemoryTranslator. Semantic
