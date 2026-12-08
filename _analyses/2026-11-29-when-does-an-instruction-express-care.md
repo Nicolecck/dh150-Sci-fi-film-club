@@ -32,16 +32,6 @@ guardrails: >-
   concern.
 verdict: Ready with guardrails
 ---
-| Word cap | Actual words | Notes improved sketches | Asks a personal question | Voices suspicion | Asks about Dave’s doubts | Mentions Moon rumors | Retention |
-
-|---|---:|---|---|---|---|---|---:|
-
-| 25 | 24 | No | No | No | Yes | Yes | 2/5 |
-
-| 50 | 45 | No | No | Yes | Yes | Yes | 3/5 |
-
-| 100 | 96 | Yes | Yes | Yes | Yes | Yes | 5/5 |
-
 All three summaries mention the sketches. The longest also preserves HAL’s remark that Dave has improved. All three mention Moon rumors, and the longest specifies what the rumors were about. The request to see Dave’s work disappears. Even the longest summary says HAL asks a personal question and leaves out his request for permission. Together these omissions make the conversation sound more direct. The dialogue gives HAL small social gestures that help explain why he sounds like a familiar colleague.
 
 All three summaries keep HAL’s confirmation that he is working on a psychology report. That ending gives visitors a reason to consider how his questions about the mission relate to his job aboard the spacecraft. The shortest summary compresses several topics together and makes it sound as though Dave’s doubts concern the rumors, security, and hibernating doctors. In the transcript HAL raises those details himself, and Dave gives an uncertain response.
