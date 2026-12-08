@@ -46,6 +46,84 @@ layout: default
 .analysis > header, .analysis > header .lede, .analysis > .prose { max-width: none; }
 .analysis .compare h2 { color: var(--accent-text); }
 .analysis-still { display: block; width: 100%; height: auto; }
+  /* 2001: A Space Odyssey analysis */
+
+.hal-heading {
+  font: 700 1.5rem/1.2 var(--sans);
+  color: var(--accent-text);
+  margin-bottom: 1rem;
+}
+
+.hal-scene {
+  margin: 2rem 0 3rem;
+}
+
+.hal-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+}
+
+.hal-caption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hal-results {
+  margin: 2rem 0;
+}
+
+.hal-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--sans);
+}
+
+.hal-table th,
+.hal-table td {
+  padding: 1rem 0.4rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hal-table th:first-child {
+  width: 40%;
+  text-align: left;
+  padding-left: 1rem;
+}
+
+.hal-table thead,
+.hal-table tfoot {
+  background: var(--panel);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.hal-table tbody th {
+  font-weight: 400;
+}
+
+.hal-table tbody td {
+  color: var(--muted);
+}
+
+.hal-table strong {
+  color: var(--accent-text);
+}
+
+@media (max-width: 600px) {
+  .hal-table {
+    font-size: 0.85rem;
+  }
+
+  .hal-table th:first-child {
+    width: 34%;
+    padding-left: 0.25rem;
+  }
+}
 </style>
 <article class="analysis">
 <p class="back"><a href="{{ '/analyses/' | relative_url }}">Back to all analyses</a></p>
@@ -61,6 +139,34 @@ layout: default
   {% endfor %}
 {% endif %}
 </header>
+  {% if page.artifact == "2001: A Space Odyssey" %}
+
+<section class="hal-scene">
+
+  <h2 class="hal-heading">Selected Scene</h2>
+
+  <iframe
+    class="hal-video"
+    src="https://www.youtube.com/embed/r13I-TuDcWI?start=0"
+    title="HAL and Dave's conversation in 2001: A Space Odyssey"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+
+  <p class="hal-caption">
+    <em>2001: A Space Odyssey</em> (1968),
+    directed by Stanley Kubrick.
+    <br>
+    Selected excerpt: 00:00-02:08
+    <a href="https://www.youtube.com/watch?v=r13I-TuDcWI"
+       target="_blank" rel="noopener">
+      Watch on YouTube ↗
+    </a>
+  </p>
+
+</section>
+
+{% endif %}
 
 {% assign show_tags = false %}
 {% if page.manual_result contains "Student tags: " and page.manual_result contains "Friend’s tags: " and page.ai_result contains "Gemini’s tags: " %}
@@ -96,8 +202,80 @@ layout: default
     {% endfor %}
   </div>
 {% endif %}
+{% if page.artifact == "2001: A Space Odyssey" %}
+
+<section class="hal-results">
+
+  <h2 class="hal-heading">Quantitative measure</h2>
+
+  <table class="hal-table">
+
+    <thead>
+      <tr>
+        <th scope="col">Details retained</th>
+        <th scope="col">25 words</th>
+        <th scope="col">50 words</th>
+        <th scope="col">100 words</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <th scope="row">Improvement in Dave’s sketches</th>
+        <td>No</td>
+        <td>No</td>
+        <td><strong>Yes</strong></td>
+      </tr>
+
+      <tr>
+        <th scope="row">Personal question</th>
+        <td>No</td>
+        <td>No</td>
+        <td><strong>Yes</strong></td>
+      </tr>
+
+      <tr>
+        <th scope="row">Dave’s second thoughts</th>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+      </tr>
+
+      <tr>
+        <th scope="row">HAL’s suspicions</th>
+        <td>No</td>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+      </tr>
+
+      <tr>
+        <th scope="row">Moon rumors</th>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+      </tr>
+
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <th scope="row">Retention</th>
+        <td>2/5 · 40%</td>
+        <td>3/5 · 60%</td>
+        <td>5/5 · 100%</td>
+      </tr>
+    </tfoot>
+
+  </table>
+
+</section>
+
+{% endif %}
+
 <dl class="facts wide">
-{%- if page.metric != blank -%}<div><dt>Quantitative measure</dt><dd>
+{%- if page.metric != blank and page.artifact != "2001: A Space Odyssey" -%}
+<div><dt>Quantitative measure</dt><dd>
 {% if page.metric contains 'Gemini and the student shared' and page.metric contains ' distinct words (' %}
   <table class="metric-table" aria-label="Quantitative measure">
     <thead><tr><th scope="col">Comparison</th><th scope="col">Shared / all distinct tags</th><th scope="col">Jaccard similarity</th></tr></thead>
