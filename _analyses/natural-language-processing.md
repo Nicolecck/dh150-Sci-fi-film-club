@@ -1,5 +1,5 @@
 ---
-title: "\tWhat Gets Lost When AI Summarizes Conversation?"
+title: "\tWhat Gets Lost When AI Summarizes a Conversation?"
 task_type: Natural language processing
 artifact: "2001: A Space Odyssey"
 tool: Gemini 4 Neon
@@ -26,7 +26,10 @@ norm: >-
   one student's judgment of what an archive visitor should learn from the
   exchange.
 guardrails: >-
-  Use the same transcript and prompt at each length. Change only the word cap.
+  Use the same transcript and prompt at each length. 
+
+  Change only the word cap. 
+
   Check each summary against the dialogue for omissions and for who raises each
   concern.
 verdict: Ready with guardrails
