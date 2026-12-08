@@ -17,11 +17,10 @@ manual_result: >-
   about Dave’s second thoughts, expresses suspicion about the mission, and
   mentions Moon rumors.
 ai_result: >-
-  Gemini returned summaries of 24, 45, and 96 words. All three kept HAL’s
+  Gemini returned summaries of 24, 45 and 96 words. All three kept HAL’s
   confirmation that he was working on a psychology report. Only the longest
   mentioned that Dave’s sketches had improved and that HAL asked a personal
   question.
-metric: 25-word cap — 2/5 (40%). 50-word cap — 3/5 (60%). 100-word cap — 5/5 (100%)
 norm: >-
   The transcript is the reference for factual claims. The five details reflect
   one student's judgment of what an archive visitor should learn from the
