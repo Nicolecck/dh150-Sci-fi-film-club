@@ -32,7 +32,7 @@ guardrails: >-
   concern.
 verdict: Ready with guardrails
 ---
-Word cap | Actual words | Notes improved sketches | Asks a personal question | Voices suspicion | Asks about Dave’s doubts | Mentions Moon rumors | Retention |
+| Word cap | Actual words | Notes improved sketches | Asks a personal question | Voices suspicion | Asks about Dave’s doubts | Mentions Moon rumors | Retention |
 
 |---|---:|---|---|---|---|---|---:|
 
