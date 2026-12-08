@@ -1,9 +1,11 @@
 ---
-layout: home
-subtitle: This digital archive explores how relationships between humans and
-  artificial intelligence are portrayed in science fiction films from 1968 to
-  2023, highlighting themes of communication, conflict, emotional connection,
-  identity, and protection.
+subtitle: >-
+  How did the machines we once feared become the companions we love?
+
+
+  This digital archive explores the evolving portrayal of human–AI relationships
+  in science fiction films from 1968 to 2023, highlighting themes of trust,
+  conflict, consciousness, identity, and emotional connection.
 ---
 Welcome to our digital film archive! This collection features five science fiction films that explore different relationships between humans and artificial intelligence: *2001: A Space Odyssey* (1968), *The Terminator* (1984), *Her* (2013), *Ex Machina* (2014), and *The Creator* (2023). 
 
