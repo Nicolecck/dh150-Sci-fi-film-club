@@ -1,15 +1,8 @@
 ---
-title: Argument
+title: ""
 permalink: /paper/
 layout: page
 ---
-Sci-Fi Film Club: May Chan, Nicole Chan
-
-DGT HUM 150
-
-Professor Sabo
-
-8 December 2026
 
 # The Evolution of Artificial Intelligence and Human-AI Relationships in Film
 
