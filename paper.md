@@ -1,4 +1,8 @@
 ---
+title: Argument
+permalink: /paper/
+layout: page
+subtitle: The Evolution of Artificial Intelligence and Human-AI Relationships in Film
 ---
 Sci-Fi Film Club: May Chan, Nicole Chan
 
