@@ -2,7 +2,6 @@
 title: Argument
 permalink: /paper/
 layout: page
-subtitle: The Evolution of Artificial Intelligence and Human-AI Relationships in Film
 ---
 Sci-Fi Film Club: May Chan, Nicole Chan
 
@@ -12,7 +11,7 @@ Professor Sabo
 
 8 December 2026
 
-## The Evolution of Artificial Intelligence and Human-AI Relationships in Film
+# The Evolution of Artificial Intelligence and Human-AI Relationships in Film
 
 From HAL 9000 threatening human survival in 2001: A Space Odyssey to Theodore falling in love with an AI operating system in Her, science fiction films reflect humanity's changing relationship with artificial intelligence. Throughout science fiction film history, artificial intelligence has been portrayed in various ways, from intelligent assistants and dangerous machines to emotional companions capable of forming meaningful relationships with humans. These representations encourage audiences to evaluate not only AI's technological capabilities but also its potential influence on human identity, emotions, and social relationships. As technology becomes increasingly integrated into everyday life, an important question emerges: How have representations of artificial intelligence and human-AI relationships evolved in film over time?
 
