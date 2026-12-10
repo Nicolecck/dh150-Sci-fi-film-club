@@ -1,5 +1,5 @@
 ---
-title: Can AI Capture Both Sides of a Conversation?
+title: How Accurately can AI Read Film Subtitles?
 task_type: Transcription (OCR)
 artifact: The Terminator
 tool: Tesseract 5.3.4 and Google gemini-4-neon
